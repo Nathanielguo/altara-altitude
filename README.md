@@ -1,22 +1,28 @@
-<div align="center">
-  <img src="Altara/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="岚标 Altara app icon" width="104" />
-  <h1>岚标 · Altara</h1>
-  <p><strong>在此刻，读懂所在的高度。</strong></p>
-  <p>为 iPhone 与 iPad 设计的原生海拔和坐标观测工具</p>
-  <p>
-    <img src="https://img.shields.io/badge/platform-iOS%20%7C%20iPadOS-28bdb2" alt="iOS and iPadOS" />
-    <img src="https://img.shields.io/badge/minimum%20OS-26.0-34495e" alt="Minimum OS 26.0" />
-    <img src="https://img.shields.io/badge/version-0.2.0-536d8a" alt="Version 0.2.0" />
-    <img src="https://img.shields.io/badge/Swift-5.0-f05138" alt="Swift 5.0" />
-    <img src="https://img.shields.io/badge/dependencies-Apple%20frameworks-687a8f" alt="Apple frameworks only" />
-  </p>
-</div>
+<p align="center"><img src="Altara/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="96" alt="岚标 · Altara app icon"></p>
+
+<h1 align="center">岚标 · Altara</h1>
+
+<p align="center"><strong>在此刻，读懂所在的高度。</strong></p>
+<p align="center">Altitude, coordinates and pressure — presented with their source and accuracy.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/iOS-26.0%2B-202B3A?style=flat-square" alt="iOS: 26.0+">
+  <img src="https://img.shields.io/badge/UI-SwiftUI-087EA4?style=flat-square" alt="UI: SwiftUI">
+  <img src="https://img.shields.io/badge/IPA-unsigned-A66321?style=flat-square" alt="IPA: unsigned">
+  <img src="https://img.shields.io/badge/license-MIT-52616B?style=flat-square" alt="license: MIT">
+</p>
+
+<p align="center">
+  <a href="#preview">界面与流程</a> · <a href="#features">功能</a> · <a href="#download">下载安装</a> · <a href="#development">开发</a> · <a href="#privacy">隐私</a> · <a href="https://github.com/Nathanielguo/altara-altitude/issues">反馈问题</a>
+</p>
 
 ## 产品概览
 
 岚标把当前位置、海拔、设备气压与本次观测轨迹放在一个安静、清晰的原生界面里。它优先呈现设备实际提供的读数、数据来源、观测时间与精度；设备无法提供有效海拔时，明确显示不可用状态，不以零值、地图地形或未经校准的气压估算补齐。
 
 项目采用 SwiftUI 与 Apple 系统框架实现，支持 iPhone 和 iPad 自适应布局。核心观测无需账号或自建服务；收藏地点保存在设备本地。地图底图由 MapKit 加载，使用地图时需要网络。
+
+<a id="preview"></a>
 
 ## 页面预览
 
@@ -26,12 +32,14 @@
     <th align="center">iPad · 自适应工作区</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/iphone-home.jpg" alt="岚标 iPhone 观测页模拟器截图；坐标已遮蔽" width="290" /></td>
-    <td align="center"><img src="docs/images/ipad-home.jpg" alt="岚标 iPad 观测页模拟器截图；坐标已遮蔽" width="650" /></td>
+    <td align="center"><img src="docs/images/iphone-home.jpg" alt="岚标 iPhone 观测页模拟器截图；坐标已遮蔽" width="230" /></td>
+    <td align="center"><img src="docs/images/ipad-home.jpg" alt="岚标 iPad 观测页模拟器截图；坐标已遮蔽" width="510" /></td>
   </tr>
 </table>
 
 > 页面图来自模拟器运行画面。截图展示“位置已获取、有效海拔暂不可用”的真实界面状态；经纬度已在发布副本中遮蔽。装饰山景仅用于视觉表达，不代表当前位置地形。
+
+<a id="features"></a>
 
 ## 功能
 
@@ -45,25 +53,33 @@
 | 实时活动 | 前台观测时向锁屏与灵动岛呈现最近读数 | 不是后台持续定位；旧读数会按时间标记 |
 | iPad 布局 | 宽屏分栏与系统侧栏，沿用原生交互 | 页面随系统尺寸类别与窗口宽度调整 |
 
-## 技术设计
+<a id="download"></a>
 
-- **界面：** SwiftUI、原生系统控件与自适应布局。
-- **观测：** Core Location 提供位置、坐标、水平/垂直精度及时间；Core Motion 提供设备支持时的气压和相对高度。
-- **地图：** MapKit 用于地点选择与系统地图跳转。
-- **共享与系统表面：** App Group 在应用和 WidgetKit 扩展间共享最近快照；WidgetKit 和 ActivityKit 分别呈现小组件与实时活动。
-- **数据原则：** 不从气压推导未经校准的绝对海拔；位置时间只随新的有效定位更新；过期数据保留原时间，不伪装成实时读数。
-- **依赖：** 无第三方运行时依赖。
+## 下载与安装
 
-```mermaid
-graph LR
-    A[Core Location] --> C[AltitudeSnapshot]
-    B[Core Motion] --> C
-    C --> D[ObservationService]
-    D --> E[SwiftUI app]
-    D --> F[App Group snapshot]
-    F --> G[WidgetKit]
-    E --> H[ActivityKit]
-```
+**[下载 IPA](https://github.com/Nathanielguo/altara-altitude/releases/download/ipa-20261201-v0.2.0-build3/Altara-0.2.0-build3-unsigned.ipa)** · [版本说明与校验文件](https://github.com/Nathanielguo/altara-altitude/releases/tag/ipa-20261201-v0.2.0-build3) · [全部版本](https://github.com/Nathanielguo/altara-altitude/releases)
+
+| 版本 | 最低系统 | 分发方式 |
+| --- | --- | --- |
+| 0.2.0 · Build 3 | iOS / iPadOS 26.0+ | 未签名预发布包 |
+
+1. 从同一 Release 下载 IPA 与 `SHA256SUMS.txt`，在下载目录执行 `shasum -a 256 -c SHA256SUMS.txt` 核对文件。
+2. 使用自己的有效证书和描述文件重新签名，再按签名工具的流程安装。
+3. 保留项目要求的能力；含小组件时，需要同时签名主 App 与扩展。
+
+IPA 无法直接安装。签名能力和有效期取决于自己的 Apple 开发团队；覆盖安装还需要与原应用兼容的签名身份，操作前请保留重要数据。
+
+2026-12-01 的安装包已通过 iPhoneOS Release 构建、包结构与下载 SHA-256 校验；本次未进行真机安装或完整硬件验收。
+
+Release 附带 `signing-entitlements.zip`，供签名时参考；HealthKit、App Groups 等能力还需描述文件支持。
+
+App 与 `AltaraWidgets` 扩展需使用匹配的 App Group；小组件与实时活动显示最近快照，刷新频率由系统决定。
+
+<a id="privacy"></a>
+
+## 隐私与数据
+
+核心观测无需账号或自建服务器，收藏与最近快照保存在本机及 App Group。地图由 MapKit 提供，需要网络。定位权限用于当前观测；README 截图采用坐标已遮蔽的发布副本。
 
 ## 数据与设备限制
 
@@ -74,6 +90,8 @@ graph LR
 - 地图内容需要网络；收藏和最近观测快照使用本地持久化及 App Group 共享容器。
 - 本项目没有体验模式或样例读数开关，界面不会把示例数据作为测量值展示。
 
+<a id="development"></a>
+
 ## 开始使用
 
 ### 环境要求
@@ -82,9 +100,15 @@ graph LR
 - iOS / iPadOS 26.0 或更新版本
 - Swift 5 语言模式
 
-项目最后已知的本机构建环境为 Xcode 26.3 与 iOS 26.2 SDK。源代码不包含签名证书或描述文件；真机安装需要在 Xcode 中选择自己的开发团队，并为应用与 Widget 扩展配置匹配的 App Group 权限。
+2026-12-01 安装包使用 Xcode 26.3 构建。源代码不包含签名证书或描述文件；真机安装需要在 Xcode 中选择自己的开发团队，并为应用与 Widget 扩展配置匹配的 App Group 权限。
 
 ### 在 Xcode 中运行
+
+```sh
+git clone https://github.com/Nathanielguo/altara-altitude.git
+cd altara-altitude
+open Altara.xcodeproj
+```
 
 1. 打开 `Altara.xcodeproj`。
 2. 选择共享 Scheme `Altara`。
@@ -121,11 +145,28 @@ swiftc \
 /tmp/altara-logic-tests
 ```
 
-## 验证状态
+<details>
+<summary><strong>技术设计与项目结构</strong></summary>
 
-截至 2026-11-05 的项目记录：24 项核心逻辑检查通过；iPhone 与 iPad 模拟器启动及主要交互路径已检查；Release 设备目标曾成功构建。真实设备上的传感器精度、耗电、签名安装和 iOS 27.3 运行尚未完成验收。WidgetKit 多日刷新及锁屏/后台持续更新也不作保证。
+## 技术设计
 
-本次 GitHub 整理没有重新运行构建或测试。
+- **界面：** SwiftUI、原生系统控件与自适应布局。
+- **观测：** Core Location 提供位置、坐标、水平/垂直精度及时间；Core Motion 提供设备支持时的气压和相对高度。
+- **地图：** MapKit 用于地点选择与系统地图跳转。
+- **共享与系统表面：** App Group 在应用和 WidgetKit 扩展间共享最近快照；WidgetKit 和 ActivityKit 分别呈现小组件与实时活动。
+- **数据原则：** 不从气压推导未经校准的绝对海拔；位置时间只随新的有效定位更新；过期数据保留原时间，不伪装成实时读数。
+- **依赖：** 无第三方运行时依赖。
+
+```mermaid
+graph LR
+    A[Core Location] --> C[AltitudeSnapshot]
+    B[Core Motion] --> C
+    C --> D[ObservationService]
+    D --> E[SwiftUI app]
+    D --> F[App Group snapshot]
+    F --> G[WidgetKit]
+    E --> H[ActivityKit]
+```
 
 ## 项目结构
 
@@ -138,19 +179,18 @@ Tests/                  Foundation-only 核心逻辑检查
 docs/images/             README 页面图（经纬度已遮蔽）
 ```
 
-## 设计依据
+</details>
 
-- [SwiftUI](https://developer.apple.com/documentation/swiftui)
-- [Core Location](https://developer.apple.com/documentation/corelocation)
-- [Core Motion](https://developer.apple.com/documentation/coremotion)
-- [MapKit](https://developer.apple.com/documentation/mapkit)
-- [WidgetKit](https://developer.apple.com/documentation/widgetkit)
-- [ActivityKit](https://developer.apple.com/documentation/activitykit)
+## 验证与反馈
+
+2026-12-01 已重新完成未签名 Release 设备构建与安装包下载校验。历史记录包含 24 项核心逻辑检查及 iPhone/iPad 模拟器检查；本次没有重跑完整逻辑回归。传感器精度、耗电、多日小组件刷新和不同系统版本仍需真机验证。
+
+通过 [Issues](https://github.com/Nathanielguo/altara-altitude/issues) 反馈时，请附设备型号、系统版本、权限状态、读数时间与复现步骤；公开材料请遮蔽精确坐标。
+
+## 许可
+
+本项目采用 [MIT License](LICENSE)。
 
 ---
 
-<div align="center"><sub>岚标 · Altara — 以真实设备读数为准，让每个缺失值也清晰可见。</sub></div>
-
-## English
-
-Altara is a native SwiftUI altitude and coordinate observation app for iPhone and iPad. It reports system location, accuracy and observation time, and uses Core Motion for barometric pressure and relative altitude when supported. Unavailable measurements remain unavailable; pressure is not presented as calibrated absolute altitude. The project targets iOS/iPadOS 26.0+, has no third-party runtime dependencies, and uses system-scheduled WidgetKit refreshes. README screenshots are simulator captures with precise coordinates redacted.
+<p align="center"><sub>Created by Nathaniel Guo · 郭兆龙</sub></p>
